@@ -14,6 +14,16 @@ The *PDP-11/05 Console Adapter* is a hardware device which acts as a USB and RS-
 
 This version of the PDP-11/05 Console Adapter project (version 2) is based on the ubiquitous [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) microcontroller. An earlier version based on the Teensy 3.2 microcontroller can be found [here](https://github.com/jaylogue/pdp-1105-console-usb-adapter).
 
+### Changes in this fork
+
+This fork adds the following to the original firmware (see the [release](../../releases/latest) for a ready-to-flash UF2):
+
+- **Runtime-writable file library** (`CTRL+^ f`): save XMODEM uploads to the flash library, list, export via XMODEM, delete and compact files, without reflashing. Existing `mkfilelib.py` images stay compatible.
+- **File type display** in the file menus: `LDA @start`, `LDA @------` (no start address) or `BIN`.
+- **Paste fix**: SCL receive is now interrupt-driven with a ring buffer and aux transmit is queued, which fixes lost or reversed characters when pasting text.
+
+Details are in the *Managing the File Library at Runtime* section of the [user manual](docs/pdp1105-console-adapter-user-manual.md). Both changes have been submitted upstream as pull requests.
+
 ### Project Status (2025/07/29)
 
 The first major release of the PDP-11/05 Console Adapter is ready. The schematic and PCB designs are finished and final hardware has been built. The firmware is feature complete and tested, and user documentation has been written. Two different 3D-printed enclosures have been designed and built, and the design files for these are available for download.
